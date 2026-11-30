@@ -45,7 +45,7 @@ steps:
       event: pull_request
 
   lint-yaml:
-    image: reg.ricochet.rs/docker.io/pipelinecomponents/yamllint:0.35.27
+    image: reg.ricochet.rs/docker.io/pipelinecomponents/yamllint:0.35.31
     depends_on: []
     commands:
       - yamllint .
