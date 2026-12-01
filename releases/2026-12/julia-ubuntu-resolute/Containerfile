@@ -1,0 +1,1 @@
+FROM docker.io/ricochetrs/julia-ubuntu:2026-12-resolute@sha256:43a08f5fbfd4a1185ffe7ac72d1bd57034d731ec567de66bf9aa07ff9928d588

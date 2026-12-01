@@ -1,0 +1,1 @@
+FROM docker.io/ricochetrs/r-ubuntu:2026-12-resolute@sha256:8f8ab30e03298b9b1e63e1e0b73791124d0b155b95890360f9aa209e055cbd0a

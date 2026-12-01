@@ -1,0 +1,1 @@
+FROM docker.io/ricochetrs/python-ubuntu:2026-12-noble@sha256:e7e2dd478d2b3a691b75700d112b8204bc5414b4eacddceb103e0cdfe1772857

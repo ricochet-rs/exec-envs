@@ -1,0 +1,1 @@
+FROM docker.io/ricochetrs/python-alma:2026-12-9@sha256:2c03969d63fac2736af230dd1017696be33f0e342866e490f0833b95e7a9ebb5

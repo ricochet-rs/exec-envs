@@ -1,0 +1,1 @@
+FROM docker.io/ricochetrs/julia-alpine:2026-12-3.23@sha256:8f52f54724dfa8f7d27b9a251ff636b5ae3450a9a7b54a8d10320a0c036c8f24

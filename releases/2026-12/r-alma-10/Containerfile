@@ -1,0 +1,1 @@
+FROM docker.io/ricochetrs/r-alma:2026-12-10@sha256:eaf2ff9995d372214f9e054694057898bafd2ebf113014a490ac9f7e7e9c97e8

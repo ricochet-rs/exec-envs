@@ -1,0 +1,1 @@
+FROM docker.io/ricochetrs/python-ubuntu:2026-12-resolute@sha256:ffe281a9dbcfabf8c84ba6dbe9b3ae4d64688092f20d54dd4b1e748c242d1f2f

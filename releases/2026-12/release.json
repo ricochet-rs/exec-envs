@@ -1,0 +1,325 @@
+{
+  "release": "2026-12",
+  "retentionUntil": "2030-01-01",
+  "environments": [
+    {
+      "id": "julia-alma-9",
+      "image": "julia-alma",
+      "sourceTag": "2026-12-9",
+      "releaseTag": "2026-12-9",
+      "digest": "sha256:aeff76128f196ba35519c87a84fbdb35e9f6f90795dc361ddb6d4e41534e89e6",
+      "platforms": ["linux/amd64", "linux/arm64"],
+      "versions": {
+        "os": "AlmaLinux 9.9 (Chartreuse Bobcat)",
+        "r": ["Not installed"],
+        "python": ["Not installed"],
+        "julia": ["1.10.14", "1.13.4"],
+        "quarto": "1.11.9",
+        "pandoc": "3.10",
+        "typst": "0.15.1"
+      },
+      "images": {
+        "dockerHub": "docker.io/ricochetrs/julia-alma:2026-12-9",
+        "ricochetRegistry": "reg.ricochet.rs/exec-envs/julia-alma:2026-12-9"
+      }
+    },
+    {
+      "id": "julia-alpine-3.23",
+      "image": "julia-alpine",
+      "sourceTag": "2026-12-3.23",
+      "releaseTag": "2026-12-3.23",
+      "digest": "sha256:8f52f54724dfa8f7d27b9a251ff636b5ae3450a9a7b54a8d10320a0c036c8f24",
+      "platforms": ["linux/amd64"],
+      "versions": {
+        "os": "Alpine Linux v3.23",
+        "r": ["Not installed"],
+        "python": ["Not installed"],
+        "julia": ["1.10.10", "1.12.0-rc1"],
+        "quarto": "1.11.9",
+        "pandoc": "3.8.2.1",
+        "typst": "0.14.2"
+      },
+      "images": {
+        "dockerHub": "docker.io/ricochetrs/julia-alpine:2026-12-3.23",
+        "ricochetRegistry": "reg.ricochet.rs/exec-envs/julia-alpine:2026-12-3.23"
+      }
+    },
+    {
+      "id": "julia-alpine-3.24",
+      "image": "julia-alpine",
+      "sourceTag": "2026-12-3.24",
+      "releaseTag": "2026-12-3.24",
+      "digest": "sha256:deb7f10984107d0df947f7696cebdc452e98cccf327f0ad5f29a9ba181d655f7",
+      "platforms": ["linux/amd64"],
+      "versions": {
+        "os": "Alpine Linux v3.24",
+        "r": ["Not installed"],
+        "python": ["Not installed"],
+        "julia": ["1.10.10", "1.12.0-rc1"],
+        "quarto": "1.11.9",
+        "pandoc": "3.10",
+        "typst": "0.14.2"
+      },
+      "images": {
+        "dockerHub": "docker.io/ricochetrs/julia-alpine:2026-12-3.24",
+        "ricochetRegistry": "reg.ricochet.rs/exec-envs/julia-alpine:2026-12-3.24"
+      }
+    },
+    {
+      "id": "julia-ubuntu-noble",
+      "image": "julia-ubuntu",
+      "sourceTag": "2026-12-noble",
+      "releaseTag": "2026-12-noble",
+      "digest": "sha256:210c799c4498baeffb5013b19afdcfe802057429ea1eec01a7d64786a8d19190",
+      "platforms": ["linux/amd64", "linux/arm64"],
+      "versions": {
+        "os": "Ubuntu 24.04.5 LTS",
+        "r": ["Not installed"],
+        "python": ["Not installed"],
+        "julia": ["1.10.14", "1.13.4"],
+        "quarto": "1.11.9",
+        "pandoc": "3.10",
+        "typst": "0.15.1"
+      },
+      "images": {
+        "dockerHub": "docker.io/ricochetrs/julia-ubuntu:2026-12-noble",
+        "ricochetRegistry": "reg.ricochet.rs/exec-envs/julia-ubuntu:2026-12-noble"
+      }
+    },
+    {
+      "id": "julia-ubuntu-resolute",
+      "image": "julia-ubuntu",
+      "sourceTag": "2026-12-resolute",
+      "releaseTag": "2026-12-resolute",
+      "digest": "sha256:43a08f5fbfd4a1185ffe7ac72d1bd57034d731ec567de66bf9aa07ff9928d588",
+      "platforms": ["linux/amd64", "linux/arm64"],
+      "versions": {
+        "os": "Ubuntu 26.04.1 LTS",
+        "r": ["Not installed"],
+        "python": ["Not installed"],
+        "julia": ["1.10.14", "1.13.4"],
+        "quarto": "1.11.9",
+        "pandoc": "3.10",
+        "typst": "0.15.1"
+      },
+      "images": {
+        "dockerHub": "docker.io/ricochetrs/julia-ubuntu:2026-12-resolute",
+        "ricochetRegistry": "reg.ricochet.rs/exec-envs/julia-ubuntu:2026-12-resolute"
+      }
+    },
+    {
+      "id": "python-alma-10",
+      "image": "python-alma",
+      "sourceTag": "2026-12-10",
+      "releaseTag": "2026-12-10",
+      "digest": "sha256:7afd1ec72ff9808fdb82cefb92c6561f49536a364c296d01123de837d20d9186",
+      "platforms": ["linux/amd64", "linux/arm64"],
+      "versions": {
+        "os": "AlmaLinux 10.3 (Mauve Lion)",
+        "r": ["Not installed"],
+        "python": ["3.12.16", "3.13.18", "3.14.10"],
+        "julia": ["Not installed"],
+        "quarto": "1.11.9",
+        "pandoc": "3.10",
+        "typst": "0.15.1"
+      },
+      "images": {
+        "dockerHub": "docker.io/ricochetrs/python-alma:2026-12-10",
+        "ricochetRegistry": "reg.ricochet.rs/exec-envs/python-alma:2026-12-10"
+      }
+    },
+    {
+      "id": "python-alma-9",
+      "image": "python-alma",
+      "sourceTag": "2026-12-9",
+      "releaseTag": "2026-12-9",
+      "digest": "sha256:2c03969d63fac2736af230dd1017696be33f0e342866e490f0833b95e7a9ebb5",
+      "platforms": ["linux/amd64", "linux/arm64"],
+      "versions": {
+        "os": "AlmaLinux 9.9 (Chartreuse Bobcat)",
+        "r": ["Not installed"],
+        "python": ["3.12.16", "3.13.18", "3.14.10"],
+        "julia": ["Not installed"],
+        "quarto": "1.11.9",
+        "pandoc": "3.10",
+        "typst": "0.15.1"
+      },
+      "images": {
+        "dockerHub": "docker.io/ricochetrs/python-alma:2026-12-9",
+        "ricochetRegistry": "reg.ricochet.rs/exec-envs/python-alma:2026-12-9"
+      }
+    },
+    {
+      "id": "python-ubuntu-noble",
+      "image": "python-ubuntu",
+      "sourceTag": "2026-12-noble",
+      "releaseTag": "2026-12-noble",
+      "digest": "sha256:e7e2dd478d2b3a691b75700d112b8204bc5414b4eacddceb103e0cdfe1772857",
+      "platforms": ["linux/amd64", "linux/arm64"],
+      "versions": {
+        "os": "Ubuntu 24.04.5 LTS",
+        "r": ["Not installed"],
+        "python": ["3.12.16", "3.13.18", "3.14.10"],
+        "julia": ["Not installed"],
+        "quarto": "1.11.9",
+        "pandoc": "3.10",
+        "typst": "0.15.1"
+      },
+      "images": {
+        "dockerHub": "docker.io/ricochetrs/python-ubuntu:2026-12-noble",
+        "ricochetRegistry": "reg.ricochet.rs/exec-envs/python-ubuntu:2026-12-noble"
+      }
+    },
+    {
+      "id": "python-ubuntu-resolute",
+      "image": "python-ubuntu",
+      "sourceTag": "2026-12-resolute",
+      "releaseTag": "2026-12-resolute",
+      "digest": "sha256:ffe281a9dbcfabf8c84ba6dbe9b3ae4d64688092f20d54dd4b1e748c242d1f2f",
+      "platforms": ["linux/amd64", "linux/arm64"],
+      "versions": {
+        "os": "Ubuntu 26.04.1 LTS",
+        "r": ["Not installed"],
+        "python": ["3.12.16", "3.13.18", "3.14.10"],
+        "julia": ["Not installed"],
+        "quarto": "1.11.9",
+        "pandoc": "3.10",
+        "typst": "0.15.1"
+      },
+      "images": {
+        "dockerHub": "docker.io/ricochetrs/python-ubuntu:2026-12-resolute",
+        "ricochetRegistry": "reg.ricochet.rs/exec-envs/python-ubuntu:2026-12-resolute"
+      }
+    },
+    {
+      "id": "r-alma-10",
+      "image": "r-alma",
+      "sourceTag": "2026-12-10",
+      "releaseTag": "2026-12-10",
+      "digest": "sha256:eaf2ff9995d372214f9e054694057898bafd2ebf113014a490ac9f7e7e9c97e8",
+      "platforms": ["linux/amd64", "linux/arm64"],
+      "versions": {
+        "os": "AlmaLinux 10.3 (Mauve Lion)",
+        "r": ["4.4.3", "4.5.3", "4.6.1"],
+        "python": ["Not installed"],
+        "julia": ["Not installed"],
+        "quarto": "1.11.9",
+        "pandoc": "3.10",
+        "typst": "0.15.1"
+      },
+      "images": {
+        "dockerHub": "docker.io/ricochetrs/r-alma:2026-12-10",
+        "ricochetRegistry": "reg.ricochet.rs/exec-envs/r-alma:2026-12-10"
+      }
+    },
+    {
+      "id": "r-alma-9",
+      "image": "r-alma",
+      "sourceTag": "2026-12-9",
+      "releaseTag": "2026-12-9",
+      "digest": "sha256:9a470108d28e62e7317bc499fb57df0e40de9611e745c4b654a07f884543b29c",
+      "platforms": ["linux/amd64", "linux/arm64"],
+      "versions": {
+        "os": "AlmaLinux 9.9 (Chartreuse Bobcat)",
+        "r": ["4.4.3", "4.5.3", "4.6.1"],
+        "python": ["Not installed"],
+        "julia": ["Not installed"],
+        "quarto": "1.11.9",
+        "pandoc": "3.10",
+        "typst": "0.15.1"
+      },
+      "images": {
+        "dockerHub": "docker.io/ricochetrs/r-alma:2026-12-9",
+        "ricochetRegistry": "reg.ricochet.rs/exec-envs/r-alma:2026-12-9"
+      }
+    },
+    {
+      "id": "r-alpine-3.23",
+      "image": "r-alpine",
+      "sourceTag": "2026-12-3.23",
+      "releaseTag": "2026-12-3.23",
+      "digest": "sha256:0923d044c2d3aaa412c6922c1483b7e114371b7b8f5a165a260d944ca406fb9f",
+      "platforms": ["linux/amd64", "linux/arm64"],
+      "versions": {
+        "os": "Alpine Linux v3.23",
+        "r": ["4.4.3", "4.5.3", "4.6.2"],
+        "python": ["Not installed"],
+        "julia": ["Not installed"],
+        "quarto": "1.11.9",
+        "pandoc": "3.8.2.1",
+        "typst": "0.14.2"
+      },
+      "images": {
+        "dockerHub": "docker.io/ricochetrs/r-alpine:2026-12-3.23",
+        "ricochetRegistry": "reg.ricochet.rs/exec-envs/r-alpine:2026-12-3.23"
+      }
+    },
+    {
+      "id": "r-alpine-3.24",
+      "image": "r-alpine",
+      "sourceTag": "2026-12-3.24",
+      "releaseTag": "2026-12-3.24",
+      "digest": "sha256:0b0e78b7deb74ba083dda0c91ce47d3a02aa992721f6af3f5560442fde85cae0",
+      "platforms": ["linux/amd64", "linux/arm64"],
+      "versions": {
+        "os": "Alpine Linux v3.24",
+        "r": ["4.4.3", "4.5.3", "4.6.2"],
+        "python": ["Not installed"],
+        "julia": ["Not installed"],
+        "quarto": "1.11.9",
+        "pandoc": "3.10",
+        "typst": "0.14.2"
+      },
+      "images": {
+        "dockerHub": "docker.io/ricochetrs/r-alpine:2026-12-3.24",
+        "ricochetRegistry": "reg.ricochet.rs/exec-envs/r-alpine:2026-12-3.24"
+      }
+    },
+    {
+      "id": "r-ubuntu-noble",
+      "image": "r-ubuntu",
+      "sourceTag": "2026-12-noble",
+      "releaseTag": "2026-12-noble",
+      "digest": "sha256:7fd17ed2373f2c0e8d549eb60087bb40da6ab6651f9f5fcff8a4f52528d3f193",
+      "platforms": ["linux/amd64", "linux/arm64"],
+      "versions": {
+        "os": "Ubuntu 24.04.5 LTS",
+        "r": ["4.4.3", "4.5.3", "4.6.2"],
+        "python": ["Not installed"],
+        "julia": ["Not installed"],
+        "quarto": "1.11.9",
+        "pandoc": "3.10",
+        "typst": "0.15.1"
+      },
+      "images": {
+        "dockerHub": "docker.io/ricochetrs/r-ubuntu:2026-12-noble",
+        "ricochetRegistry": "reg.ricochet.rs/exec-envs/r-ubuntu:2026-12-noble"
+      }
+    },
+    {
+      "id": "r-ubuntu-resolute",
+      "image": "r-ubuntu",
+      "sourceTag": "2026-12-resolute",
+      "releaseTag": "2026-12-resolute",
+      "digest": "sha256:8f8ab30e03298b9b1e63e1e0b73791124d0b155b95890360f9aa209e055cbd0a",
+      "platforms": ["linux/amd64", "linux/arm64"],
+      "versions": {
+        "os": "Ubuntu 26.04.1 LTS",
+        "r": ["4.4.3", "4.5.3", "4.6.2"],
+        "python": ["Not installed"],
+        "julia": ["Not installed"],
+        "quarto": "1.11.9",
+        "pandoc": "3.10",
+        "typst": "0.15.1"
+      },
+      "images": {
+        "dockerHub": "docker.io/ricochetrs/r-ubuntu:2026-12-resolute",
+        "ricochetRegistry": "reg.ricochet.rs/exec-envs/r-ubuntu:2026-12-resolute"
+      }
+    }
+  ],
+  "ci": {
+    "status": "passed",
+    "url": "https://ci.ricochet.rs/repos/7/pipeline/677"
+  }
+}

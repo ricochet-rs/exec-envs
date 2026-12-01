@@ -1,0 +1,1 @@
+FROM docker.io/ricochetrs/r-alpine:2026-12-3.23@sha256:0923d044c2d3aaa412c6922c1483b7e114371b7b8f5a165a260d944ca406fb9f
