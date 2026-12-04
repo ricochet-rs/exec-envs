@@ -4,6 +4,10 @@ image: r-alpine
 containerfile: r/alpine/Containerfile
 platforms: linux/amd64,linux/arm64
 environments:
+  ### 3.25
+  - OS_VERSION: 3.25
+    release_from: '2027-01'
+    release_suffix: '3.25'
   ### 3.24
   - OS_VERSION: 3.24
     release_from: '2026-08'

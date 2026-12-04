@@ -4,6 +4,10 @@ image: julia-alpine
 containerfile: julia/alpine/Containerfile
 platforms: linux/amd64
 environments:
+  ### 3.25
+  - OS_VERSION: 3.25
+    release_suffix: '3.25'
+    release_from: '2027-01'
   ### 3.24
   - OS_VERSION: 3.24
     release_suffix: '3.24'
