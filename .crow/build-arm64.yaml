@@ -131,7 +131,7 @@ matrix:
     - name: 'r-alpine'
       release_suffix: '3.23'
       release_from: '0000-01'
-      release_through: '9999-12'
+      release_through: '2026-12'
       containerfile: 'r/alpine/Containerfile'
       R_VERSION: 'unused'
       JULIA_VERSION: 'unused'

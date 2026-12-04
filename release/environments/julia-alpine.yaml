@@ -16,3 +16,4 @@ environments:
   - OS_VERSION: 3.23
     release_suffix: '3.23'
     release_from: '2026-08'
+    release_through: '2026-12'

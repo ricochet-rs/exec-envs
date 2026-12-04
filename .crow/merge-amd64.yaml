@@ -48,7 +48,7 @@ matrix:
     - name: 'julia-alpine'
       release_suffix: '3.23'
       release_from: '2026-08'
-      release_through: '9999-12'
+      release_through: '2026-12'
 
 steps:
   merge-manifest:

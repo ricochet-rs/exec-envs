@@ -15,3 +15,4 @@ environments:
   ### 3.23
   - OS_VERSION: 3.23
     release_suffix: '3.23'
+    release_through: '2026-12'
