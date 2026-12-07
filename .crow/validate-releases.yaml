@@ -19,7 +19,7 @@ labels:
 
 steps:
   validate-release-files:
-    image: reg.ricochet.rs/docker.io/library/alpine:3.24
+    image: reg.ricochet.rs/docker.io/library/alpine:3.25
     commands:
       - apk add -q --no-cache bash jq yq
       - scripts/check-releases.sh

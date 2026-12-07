@@ -26,7 +26,7 @@ variables:
 
 steps:
   create-and-prepare-release:
-    image: reg.ricochet.rs/docker.io/library/alpine:3.24
+    image: reg.ricochet.rs/docker.io/library/alpine:3.25
     environment:
       RICOCHET_REGISTRY_TOKEN:
         from_secret: ricochet_registry_token
@@ -51,7 +51,7 @@ steps:
   verify-and-archive-release:
     depends_on:
       - format-release
-    image: reg.ricochet.rs/docker.io/library/alpine:3.24
+    image: reg.ricochet.rs/docker.io/library/alpine:3.25
     environment:
       DOCKERHUB_TOKEN:
         from_secret: ricochet_dockerhub_token

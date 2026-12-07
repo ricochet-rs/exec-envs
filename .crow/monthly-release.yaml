@@ -41,7 +41,7 @@ steps:
   create-and-prepare-release:
     when:
       evaluate: "RELEASE_REBUILD != 'true' || RELEASE_RERELEASE == 'true'"
-    image: reg.ricochet.rs/docker.io/library/alpine:3.24
+    image: reg.ricochet.rs/docker.io/library/alpine:3.25
     environment:
       RICOCHET_REGISTRY_TOKEN:
         from_secret: ricochet_registry_token
@@ -79,7 +79,7 @@ steps:
       evaluate: "RELEASE_REBUILD != 'true' || RELEASE_RERELEASE == 'true'"
     depends_on:
       - format-release
-    image: reg.ricochet.rs/docker.io/library/alpine:3.24
+    image: reg.ricochet.rs/docker.io/library/alpine:3.25
     environment:
       DOCKERHUB_TOKEN:
         from_secret: ricochet_dockerhub_token

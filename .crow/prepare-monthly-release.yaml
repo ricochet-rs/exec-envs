@@ -12,7 +12,7 @@ labels:
 
 steps:
   prepare-release:
-    image: reg.ricochet.rs/docker.io/library/alpine:3.24
+    image: reg.ricochet.rs/docker.io/library/alpine:3.25
     environment:
       GH_TOKEN:
         from_secret: exec_envs_release_token

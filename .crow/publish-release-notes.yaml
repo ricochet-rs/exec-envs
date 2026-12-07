@@ -17,7 +17,7 @@ labels:
 # A push event cannot start the build, publish, or release workflows, which all run only on manual and cron events.
 steps:
   publish-release-notes:
-    image: reg.ricochet.rs/docker.io/library/alpine:3.24
+    image: reg.ricochet.rs/docker.io/library/alpine:3.25
     environment:
       GH_TOKEN:
         from_secret: exec_envs_release_token

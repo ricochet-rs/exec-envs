@@ -10,7 +10,7 @@ labels:
 
 steps:
   check-r-sysreqs:
-    image: reg.ricochet.rs/docker.io/library/alpine:3.24
+    image: reg.ricochet.rs/docker.io/library/alpine:3.25
     depends_on: []
     commands:
       - apk add --no-cache bash curl git jq ripgrep
@@ -19,7 +19,7 @@ steps:
       - scripts/update-r-sysreqs.sh --check
 
   lint-dockerfile:
-    image: reg.ricochet.rs/docker.io/hadolint/hadolint:v2.15.1-alpine
+    image: reg.ricochet.rs/docker.io/hadolint/hadolint:v2.16.1-alpine
     depends_on: []
     commands:
       - find . -type f \( -iname \*.containerfile -or -iname Containerfile \) | sort | xargs hadolint
