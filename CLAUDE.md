@@ -36,6 +36,7 @@ Ricochet validates an environment by executing every declared `bin` with `--vers
 The Julia images key their install directories by series (`/opt/julia/1.12`) while the R images key theirs by full patch version (`/opt/R/4.6.1`), so a path formula copied between languages is wrong.
 Probe a runtime through the `/usr/local/bin` link the Containerfile creates rather than through `command -v`, because a base image such as AlmaLinux 9 carries its own `python3.9` on `PATH` and recording it publishes a runtime the image does not expose.
 Changing an install layout requires updating every generator that emits a `bin` path, including the Cloud portal's environment list outside this repository.
+Keep Quarto 1 ahead of Quarto 2 in `versions.quarto`, because Ricochet runs the first declared Quarto by default.
 
 ## Runtime update tracking
 

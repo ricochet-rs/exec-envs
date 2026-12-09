@@ -11,6 +11,8 @@ FROM docker.io/devxygmbh/r-ubuntu:${R_46_VERSION}-${OS_VERSION}
 
 # renovate: datasource=github-releases depName=quarto-dev/quarto-cli
 ARG QUARTO_VERSION=1.11.9
+# renovate: datasource=github-releases depName=quarto-dev/q2
+ARG Q2_VERSION=2.0.50
 ARG TARGETARCH
 
 ENV RENV_PATHS_PREFIX_AUTO=TRUE
@@ -43,6 +45,16 @@ RUN mkdir -p /var/lib/ricochet/data /opt/ricochet/data/content && \
     pandoc --version && \
     typst --version && \
     rm /tmp/quarto.tar.gz && \
+    Q2_ARCHIVE="q2-${Q2_VERSION}-linux_${TARGETARCH}.tar.gz" && \
+    curl -fsSLo "/tmp/${Q2_ARCHIVE}" "https://github.com/quarto-dev/q2/releases/download/v${Q2_VERSION}/${Q2_ARCHIVE}" && \
+    curl -fsSLo "/tmp/${Q2_ARCHIVE}.sha256" "https://github.com/quarto-dev/q2/releases/download/v${Q2_VERSION}/${Q2_ARCHIVE}.sha256" && \
+    sed -i "s|  |  /tmp/|" "/tmp/${Q2_ARCHIVE}.sha256" && \
+    sha256sum -c "/tmp/${Q2_ARCHIVE}.sha256" && \
+    mkdir -p /opt/q2/bin && \
+    tar -xzf "/tmp/${Q2_ARCHIVE}" -C /opt/q2/bin q2 && \
+    ln -sf /opt/q2/bin/q2 /usr/local/bin/q2 && \
+    q2 --version && \
+    rm "/tmp/${Q2_ARCHIVE}" "/tmp/${Q2_ARCHIVE}.sha256" && \
     ln -sf /opt/R/${R_44_VERSION}/bin/R /usr/local/bin/R4.4 && \
     ln -sf /opt/R/${R_44_VERSION}/bin/Rscript /usr/local/bin/Rscript4.4 && \
     ln -sf /opt/R/${R_45_VERSION}/bin/R /usr/local/bin/R4.5 && \
