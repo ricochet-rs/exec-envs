@@ -64,9 +64,14 @@ render_environment_toml() {
             ;;
     esac
 
-    quarto=$(jq -r '.versions.quarto' <<<"${environment}")
-    if [[ ${quarto} != "Not installed" ]]; then
-        printf 'quarto = [{ version = "%s", bin = "/opt/quarto/bin/quarto" }]\n' "${quarto}"
+    # Ricochet runs the first entry by default, so Quarto 1 stays ahead of Quarto 2.
+    quarto=$(jq -r '.versions.quarto
+        | if type == "array" then . else [.] end
+        | map(select(. != "Not installed")
+            | "{ version = \"" + . + "\", bin = \"" + (if startswith("2.") then "/opt/q2/bin/q2" else "/opt/quarto/bin/quarto" end) + "\" }")
+        | join(", ")' <<<"${environment}")
+    if [[ -n ${quarto} ]]; then
+        printf 'quarto = [%s]\n' "${quarto}"
     fi
     for tool in pandoc typst; do
         version=$(jq -r --arg tool "${tool}" '.versions[$tool]' <<<"${environment}")

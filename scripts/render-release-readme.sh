@@ -21,7 +21,7 @@ retention_until=$(jq -r '.retentionUntil' "${release_metadata}")
     echo '| Environment | Operating system | R | Python | Julia | Quarto | Pandoc | Typst |'
     echo '| --- | --- | --- | --- | --- | --- | --- | --- |'
     jq -r 'def version_list: if type == "array" then join(", ") else tostring end;
-        .environments[] | "| [\(.id)](./\(.id)/) | \(.versions.os) | \(.versions.r | version_list) | \(.versions.python | version_list) | \(.versions.julia | version_list) | \(.versions.quarto) | \(.versions.pandoc // "Not recorded") | \(.versions.typst // "Not recorded") |"' \
+        .environments[] | "| [\(.id)](./\(.id)/) | \(.versions.os) | \(.versions.r | version_list) | \(.versions.python | version_list) | \(.versions.julia | version_list) | \(.versions.quarto | version_list) | \(.versions.pandoc // "Not recorded") | \(.versions.typst // "Not recorded") |"' \
         "${release_metadata}"
 } >"${rendered_readme}"
 

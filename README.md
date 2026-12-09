@@ -53,6 +53,7 @@ Each R image bundles R 4.4, 4.5, and 4.6, with R 4.6 selected by the unversioned
 R images include [generated Linux system dependencies](r/sysreqs/README.md) and retain the distro Python executables needed by dependency tools.
 Each Python image bundles Python 3.12, 3.13, and 3.14, with Python 3.14 selected by `python3`.
 Every image provides `quarto`, `pandoc`, and `typst` commands.
+Every image also provides Quarto 2 as `q2`, and lists it after Quarto 1 so that Ricochet keeps Quarto 1 as the default.
 Ubuntu and AlmaLinux expose the Pandoc and Typst versions bundled with Quarto; Alpine uses native packages for musl compatibility.
 Each Ubuntu and AlmaLinux Julia image bundles Julia 1.10 and 1.13, with Julia 1.13 selected by `julia`.
 Alpine Julia images bundle Julia 1.10 and 1.12, because upstream publishes no musl build of a newer Julia series.

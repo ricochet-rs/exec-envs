@@ -6,6 +6,8 @@ ARG JULIA_110_VERSION=1.10
 ARG JULIA_CURRENT_VERSION=1.13
 # renovate: datasource=github-releases depName=quarto-dev/quarto-cli
 ARG QUARTO_VERSION=1.11.9
+# renovate: datasource=github-releases depName=quarto-dev/q2
+ARG Q2_VERSION=2.0.50
 ARG TARGETARCH
 
 ENV JULIA_DEPOT_PATH=/opt/ricochet/cache/julia
@@ -36,7 +38,17 @@ RUN mkdir -p /var/lib/ricochet/data /opt/ricochet/data/content /opt/ricochet/cac
     ln -sf "/opt/quarto/bin/tools/$(uname -m)/typst" /usr/local/bin/typst && \
     pandoc --version && \
     typst --version && \
-    rm /tmp/quarto.tar.gz
+    rm /tmp/quarto.tar.gz && \
+    Q2_ARCHIVE="q2-${Q2_VERSION}-linux_${TARGETARCH}.tar.gz" && \
+    curl -fsSLo "/tmp/${Q2_ARCHIVE}" "https://github.com/quarto-dev/q2/releases/download/v${Q2_VERSION}/${Q2_ARCHIVE}" && \
+    curl -fsSLo "/tmp/${Q2_ARCHIVE}.sha256" "https://github.com/quarto-dev/q2/releases/download/v${Q2_VERSION}/${Q2_ARCHIVE}.sha256" && \
+    sed -i "s|  |  /tmp/|" "/tmp/${Q2_ARCHIVE}.sha256" && \
+    sha256sum -c "/tmp/${Q2_ARCHIVE}.sha256" && \
+    mkdir -p /opt/q2/bin && \
+    tar -xzf "/tmp/${Q2_ARCHIVE}" -C /opt/q2/bin q2 && \
+    ln -sf /opt/q2/bin/q2 /usr/local/bin/q2 && \
+    q2 --version && \
+    rm "/tmp/${Q2_ARCHIVE}" "/tmp/${Q2_ARCHIVE}.sha256"
 
 # Ricochet spawns these images under an arbitrary uid whose only group is 0.
 RUN chgrp -R 0 /var/lib/ricochet /opt/ricochet && \

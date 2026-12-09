@@ -189,6 +189,15 @@ probe_image() {
         if command -v quarto >/dev/null 2>&1; then
             quarto_version=$(quarto --version)
         fi
+        # Quarto 2 reports "q2 (quarto 2) <version>" and installs beside Quarto 1.
+        if [ -x /usr/local/bin/q2 ]; then
+            version=$(/usr/local/bin/q2 --version | awk "{print \$NF}")
+            if [ "${quarto_version}" = "Not installed" ]; then
+                quarto_version=${version}
+            else
+                quarto_version="${quarto_version},${version}"
+            fi
+        fi
 
         pandoc_output=$(pandoc --version) || exit 1
         pandoc_version=$(printf "%s\n" "${pandoc_output}" | awk "NR == 1 {print \$2}")
@@ -252,17 +261,18 @@ while IFS=$'\t' read -r environment_id image version_suffix expected_platforms; 
             --arg python "${python_versions}" \
             '.environments[]
                 | select(.id == $id)
-                | {r: ($r | split(",") | map(gsub("^ +| +$"; ""))), julia: ($julia | split(",") | map(gsub("^ +| +$"; ""))), quarto: $quarto, pandoc: $pandoc, typst: $typst, python: ($python | split(",") | map(gsub("^ +| +$"; "")))} as $current
+                | {r: ($r | split(",") | map(gsub("^ +| +$"; ""))), julia: ($julia | split(",") | map(gsub("^ +| +$"; ""))), quarto: ($quarto | split(",") | map(gsub("^ +| +$"; ""))), pandoc: $pandoc, typst: $typst, python: ($python | split(",") | map(gsub("^ +| +$"; "")))} as $current
                 | (.versions
                     | .r = (if .r | type == "array" then .r else [.r] end)
                     | .julia = (if .julia | type == "array" then .julia else [.julia] end)
+                    | .quarto = (if .quarto | type == "array" then .quarto else [.quarto] end)
                   ) as $recorded
                 | [
                     (if $recorded.r != $current.r then "  \($id) R \($recorded.r | join(", ")) became \($current.r | join(", "))" else empty end),
                     (if $recorded.julia != $current.julia then "  \($id) Julia \($recorded.julia | join(", ")) became \($current.julia | join(", "))" else empty end),
                     (if $recorded.pandoc != null and $recorded.pandoc != $current.pandoc then "  \($id) Pandoc \($recorded.pandoc) became \($current.pandoc)" else empty end),
                     (if $recorded.typst != null and $recorded.typst != $current.typst then "  \($id) Typst \($recorded.typst) became \($current.typst)" else empty end),
-                    (if $recorded.quarto != $current.quarto then "  \($id) Quarto \($recorded.quarto) became \($current.quarto)" else empty end),
+                    (if $recorded.quarto != $current.quarto then "  \($id) Quarto \($recorded.quarto | join(", ")) became \($current.quarto | join(", "))" else empty end),
                     (if $recorded.python != $current.python then "  \($id) Python \($recorded.python | join(", ")) became \($current.python | join(", "))" else empty end)
                   ][]' "${archived_metadata}" >>"${version_changes}"
     fi
@@ -282,6 +292,7 @@ while IFS=$'\t' read -r environment_id image version_suffix expected_platforms; 
     r_versions_json=$(jq -Rn --arg versions "${r_versions}" '$versions | split(",") | map(gsub("^ +| +$"; ""))')
     python_versions_json=$(jq -Rn --arg versions "${python_versions}" '$versions | split(",") | map(gsub("^ +| +$"; ""))')
     julia_versions_json=$(jq -Rn --arg versions "${julia_version}" '$versions | split(",") | map(gsub("^ +| +$"; ""))')
+    quarto_versions_json=$(jq -Rn --arg versions "${quarto_version}" '$versions | split(",") | map(gsub("^ +| +$"; ""))')
     environment_record=$(jq -n \
         --arg id "${environment_id}" \
         --arg image "${image}" \
@@ -295,7 +306,7 @@ while IFS=$'\t' read -r environment_id image version_suffix expected_platforms; 
         --argjson julia "${julia_versions_json}" \
         --arg pandoc "${pandoc_version}" \
         --arg typst "${typst_version}" \
-        --arg quarto "${quarto_version}" \
+        --argjson quarto "${quarto_versions_json}" \
         --arg dockerHub "${docker_hub_reference}" \
         --arg registry "${registry_reference}" \
         '{
@@ -324,7 +335,7 @@ A rebuild may move it to a digest carrying operating system security fixes, whil
 | R | ${r_versions//,/; } |
 | Python | ${python_versions//,/; } |
 | Julia | ${julia_version} |
-| Quarto | ${quarto_version} |
+| Quarto | ${quarto_version//,/; } |
 | Pandoc | ${pandoc_version} |
 | Typst | ${typst_version} |
 | Platforms | ${platforms//,/; } |
