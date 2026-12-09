@@ -55,6 +55,13 @@
       "version": "3.23",
       "family": "alpine",
       "note": "Use Alpine 3.23 rules until upstream supports 3.24; validate against 3.24 repositories."
+    },
+    {
+      "id": "alpine-3.25",
+      "distribution": "alpine",
+      "version": "3.23",
+      "family": "alpine",
+      "note": "Use Alpine 3.23 rules until upstream supports 3.25; validate against 3.25 repositories."
     }
   ],
   "extras": {

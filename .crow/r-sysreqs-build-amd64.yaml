@@ -34,6 +34,9 @@ matrix:
     - target: 'alpine-3.24'
       containerfile: 'r/alpine/Containerfile'
       OS_VERSION: '3.24'
+    - target: 'alpine-3.25'
+      containerfile: 'r/alpine/Containerfile'
+      OS_VERSION: '3.25'
 
 steps:
   build-image:

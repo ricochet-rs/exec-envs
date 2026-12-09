@@ -64,6 +64,6 @@ Python executables installed as dependencies remain available because build tool
 
 AlmaLinux uses the matching Rocky Linux major-version rules, with overrides for AlmaLinux package differences.
 Generated AlmaLinux setup commands use `dnf` because the R base images do not provide the `yum` alias.
-Alpine 3.24 temporarily uses the Alpine 3.23 mappings and must be checked against the actual 3.24 repositories.
+Alpine 3.24 and 3.25 temporarily use the Alpine 3.23 mappings and must be checked against their actual repositories.
 Unmapped rules are reported explicitly rather than treated as satisfied; baseline packages may still cover some of them.
 The broad package union adds several gigabytes to a minimal base image, so review size alongside coverage when adjusting exclusions.
