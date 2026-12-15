@@ -1,5 +1,5 @@
 {
-  "revision": "61f151593bd0cfdb365a5a0d75bbc9e5715d5443",
+  "revision": "40d58f98d6d5e8d44d8e2a8a80cd72a6ff5fc5c0",
   "platform": {
     "id": "alpine-3.24",
     "distribution": "alpine",
@@ -100,6 +100,7 @@
     "libavif": ["libavif-dev"],
     "libbsd": ["libbsd-dev"],
     "libbz2": ["bzip2-dev"],
+    "libclang": ["clang-dev"],
     "libcurl": ["curl-dev"],
     "libgit2": ["libgit2-dev"],
     "libicu": ["icu-dev"],
@@ -158,6 +159,7 @@
     "x11": ["libx11-dev"],
     "xft": ["libxft-dev"],
     "xz": ["xz"],
+    "z3": ["z3-dev"],
     "zeromq": ["zeromq-dev"],
     "zlib": ["zlib-dev"]
   },
@@ -171,6 +173,7 @@
     "bzip2-dev",
     "cairo-dev",
     "cargo",
+    "clang-dev",
     "cmake",
     "curl",
     "curl-dev",
@@ -289,6 +292,7 @@
     "wget",
     "xz",
     "xz-dev",
+    "z3-dev",
     "zeromq-dev",
     "zip",
     "zlib-dev",

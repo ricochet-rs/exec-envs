@@ -1,5 +1,5 @@
 {
-  "revision": "61f151593bd0cfdb365a5a0d75bbc9e5715d5443",
+  "revision": "40d58f98d6d5e8d44d8e2a8a80cd72a6ff5fc5c0",
   "platform": {
     "id": "alma-10",
     "distribution": "rockylinux",
@@ -64,7 +64,8 @@
     "saint",
     "suitesparse",
     "swftools",
-    "tktable"
+    "tktable",
+    "z3"
   ],
   "rules": {
     "Abseil": ["abseil-cpp-devel"],
@@ -105,6 +106,7 @@
     "libavif": ["libavif-devel"],
     "libbsd": ["libbsd-devel"],
     "libbz2": ["bzip2-devel"],
+    "libclang": ["clang-devel"],
     "libcurl": ["libcurl-devel"],
     "libgit2": ["libgit2-devel"],
     "libicu": ["libicu-devel"],
@@ -181,6 +183,7 @@
     "cairo",
     "cairo-devel",
     "cargo",
+    "clang-devel",
     "cmake",
     "cronie",
     "cyrus-sasl-devel",
