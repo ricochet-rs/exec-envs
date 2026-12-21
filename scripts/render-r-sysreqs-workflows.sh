@@ -42,7 +42,7 @@ EOF
 
 steps:
   build-image:
-    image: codefloe.com/crow-plugins/docker-buildx:2.8.1
+    image: codefloe.com/crow-plugins/docker-buildx:2.8.2
     settings:
       mtu: 1350
       platforms: linux/${architecture}

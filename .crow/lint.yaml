@@ -19,13 +19,13 @@ steps:
       - scripts/update-r-sysreqs.sh --check
 
   lint-dockerfile:
-    image: reg.ricochet.rs/docker.io/hadolint/hadolint:v2.16.1-alpine
+    image: reg.ricochet.rs/docker.io/hadolint/hadolint:v2.17.0-alpine
     depends_on: []
     commands:
       - find . -type f \( -iname \*.containerfile -or -iname Containerfile \) | sort | xargs hadolint
 
   lint-markdown:
-    image: reg.ricochet.rs/docker.io/davidanson/markdownlint-cli2:v0.24.2
+    image: reg.ricochet.rs/docker.io/davidanson/markdownlint-cli2:v0.25.0
     depends_on: []
     commands:
       - 'markdownlint-cli2 --ignore-pattern LICENSE.md "*.{md,markdown}"'
@@ -33,14 +33,14 @@ steps:
       path: '*.{md,markdown}'
 
   prettier:
-    image: reg.ricochet.rs/docker.io/oven/bun:1.4.5-alpine
+    image: reg.ricochet.rs/docker.io/oven/bun:1.5.0-alpine
     depends_on: []
     commands:
       - bunx prettier@latest --check .
 
   lint-editorconfig:
     depends_on: []
-    image: reg.ricochet.rs/docker.io/mstruebing/editorconfig-checker:4.0.2
+    image: reg.ricochet.rs/docker.io/mstruebing/editorconfig-checker:4.1.0
     when:
       event: pull_request
 
