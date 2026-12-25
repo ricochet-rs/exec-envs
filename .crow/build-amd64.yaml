@@ -191,10 +191,10 @@ steps:
       provenance: true
       sbom: true
       # Large R dependency catalogs require BuildKit's 80 MiB attestation limit.
-      build_args_from_env:
-        - R_VERSION
-        - JULIA_VERSION
-        - OS_VERSION
+      build_args:
+        R_VERSION: '${R_VERSION}'
+        JULIA_VERSION: '${JULIA_VERSION}'
+        OS_VERSION: '${OS_VERSION}'
       logins:
         - registry: https://reg.ricochet.rs
           username: 'robot$ricochet'
