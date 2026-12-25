@@ -50,8 +50,8 @@ steps:
       tags: \${target}-${architecture}
       dockerfile: \${containerfile}
       dry_run: true
-      build_args_from_env:
-        - OS_VERSION
+      build_args:
+        OS_VERSION: '\${OS_VERSION}'
 EOF
   destination="${repository_root}/.crow/r-sysreqs-build-${architecture}.yaml"
   if [[ ${mode} == --check ]]; then

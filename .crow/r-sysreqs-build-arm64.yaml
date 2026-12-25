@@ -48,5 +48,5 @@ steps:
       tags: ${target}-arm64
       dockerfile: ${containerfile}
       dry_run: true
-      build_args_from_env:
-        - OS_VERSION
+      build_args:
+        OS_VERSION: '${OS_VERSION}'
