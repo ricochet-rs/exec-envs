@@ -1,5 +1,5 @@
 {
-  "revision": "61f151593bd0cfdb365a5a0d75bbc9e5715d5443",
+  "revision": "40d58f98d6d5e8d44d8e2a8a80cd72a6ff5fc5c0",
   "platform": {
     "id": "ubuntu-resolute",
     "distribution": "ubuntu",
@@ -84,6 +84,7 @@
     "libavif": ["libavif-dev"],
     "libbsd": ["libbsd-dev"],
     "libbz2": ["libbz2-dev"],
+    "libclang": ["libclang-dev"],
     "libcurl": ["libcurl4-openssl-dev"],
     "libgit2": ["libgit2-dev"],
     "libicu": ["libicu-dev"],
@@ -152,6 +153,7 @@
     "x11": ["libx11-dev"],
     "xft": ["libxft-dev"],
     "xz": ["xz-utils"],
+    "z3": ["libz3-dev"],
     "zeromq": ["libzmq3-dev"],
     "zlib": ["zlib1g-dev"]
   },
@@ -192,6 +194,7 @@
     "libbsd-dev",
     "libbz2-dev",
     "libcairo2-dev",
+    "libclang-dev",
     "libcln-dev",
     "libcurl4-openssl-dev",
     "libdb-dev",
@@ -285,6 +288,7 @@
     "libxslt1-dev",
     "libxt-dev",
     "libxt6",
+    "libz3-dev",
     "libzmq3-dev",
     "libzstd-dev",
     "lsb-release",
