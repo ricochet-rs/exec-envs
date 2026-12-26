@@ -81,4 +81,5 @@ EOF
   printf '\n</details>\n'
 } >"${temporary}/body.md"
 gh pr create --base "${base}" --head "${branch}" \
+  --reviewer pat-s,JosiahParry \
   --title "chore(r): update system requirements for ${month}" --body-file "${temporary}/body.md"

@@ -11,6 +11,7 @@ The existing `prepare monthly release` Crow cron runs on the fifteenth and invok
 It checks the latest upstream commit, regenerates the manifests and installers, and opens `chore/r-sysreqs-YYYY-MM` for the upcoming release month using the existing `exec_envs_release_token` secret.
 That token must be able to push repository branches and create pull requests.
 No additional cron registration is needed.
+The job requests a review from `pat-s` and `JosiahParry` when it opens the PR.
 An unchanged revision opens no PR, and repeat runs preserve the month's existing PR, including a closed one.
 If a push succeeds but PR creation fails, the next run reuses the remote branch to create its PR.
 The job preserves exclusions and overrides and does not enable automerge.

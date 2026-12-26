@@ -18,6 +18,7 @@ case "$1 $2" in
   'auth setup-git') ;;
   'api repos/rstudio/r-system-requirements/commits/main') printf '%s\n' "${SYSREQS_TEST_REVISION}" ;;
   'pr create')
+    printf '%s\n' "$*" >"${SYSREQS_TEST_STATE}/create-args"
     while [[ $# -gt 0 ]]; do
       if [[ $1 == --body-file ]]; then cp "$2" "${SYSREQS_TEST_STATE}/body.md"; break; fi
       shift
@@ -59,6 +60,7 @@ checkout update
 "${temporary}/update/scripts/prepare-r-sysreqs-update.sh" 2026-09
 test "$(git --git-dir="${temporary}/remote.git" show chore/r-sysreqs-2026-09:r/sysreqs/config.json | jq -r .revision)" = "${SYSREQS_TEST_REVISION}"
 rg -q 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\.\.\.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb' "${SYSREQS_TEST_STATE}/body.md"
+rg -q -- '--reviewer pat-s,JosiahParry' "${SYSREQS_TEST_STATE}/create-args"
 commit=$(git --git-dir="${temporary}/remote.git" rev-parse refs/heads/chore/r-sysreqs-2026-09)
 
 # A repeat run preserves an existing PR and its branch.
